@@ -1,0 +1,69 @@
+{
+	"info": {
+		"name": "Go Chi Student API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_postman_id": "b1e6a1d0-6f2e-4f8a-9d3a-1a2b3c4d5e6f"
+	},
+	"variable": [
+		{ "key": "baseUrl", "value": "http://localhost:8080" },
+		{ "key": "studentId", "value": "1" }
+	],
+	"item": [
+		{
+			"name": "Status",
+			"request": {
+				"method": "GET",
+				"url": "{{baseUrl}}/status"
+			}
+		},
+		{
+			"name": "List Students",
+			"request": {
+				"method": "GET",
+				"url": "{{baseUrl}}/students"
+			}
+		},
+		{
+			"name": "Get Student",
+			"request": {
+				"method": "GET",
+				"url": "{{baseUrl}}/students/{{studentId}}"
+			}
+		},
+		{
+			"name": "Create Student",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Carol\",\n  \"department\": \"ME\",\n  \"cgpa\": 9.1\n}"
+				},
+				"url": "{{baseUrl}}/students"
+			}
+		},
+		{
+			"name": "Update Student",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Carol Updated\",\n  \"department\": \"ME\",\n  \"cgpa\": 9.5\n}"
+				},
+				"url": "{{baseUrl}}/students/{{studentId}}"
+			}
+		},
+		{
+			"name": "Delete Student",
+			"request": {
+				"method": "DELETE",
+				"url": "{{baseUrl}}/students/{{studentId}}"
+			}
+		}
+	]
+}

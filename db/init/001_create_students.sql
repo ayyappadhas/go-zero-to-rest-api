@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS students (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    department VARCHAR(255) NOT NULL,
+    cgpa NUMERIC(3,2) NOT NULL
+);
